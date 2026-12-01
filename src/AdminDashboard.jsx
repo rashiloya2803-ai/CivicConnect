@@ -16,9 +16,6 @@ import {
   CheckCircle2,
   AlertCircle,
   Menu,
-  FileText,
-  Eye,
-  X,
   ArrowLeft,
 } from "lucide-react";
 
@@ -41,19 +38,12 @@ const [showNotifications, setShowNotifications] = useState(false);
   const [statusFilter, setStatusFilter] = useState("All");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  // RTI states
-  const [rtiApplications, setRtiApplications] = useState([]);
-  const [rtiLoading, setRtiLoading] = useState(false);
-  const [rtiError, setRtiError] = useState("");
-  const [rtiSearch, setRtiSearch] = useState("");
-  const [selectedRTI, setSelectedRTI] = useState(null);
   const [selectedProgressIncident, setSelectedProgressIncident] = useState(null);
   const text = {
     logoSubtitle: isHindi ? "प्रशासन" : "ADMINISTRATION",
     menu: isHindi ? "मेन्यू" : "MENU",
     dashboard: isHindi ? "डैशबोर्ड" : "Dashboard",
     complaints: isHindi ? "शिकायतें" : "Complaints",
-    rtiManagement: isHindi ? "RTI प्रबंधन" : "RTI Management",
     administrator: isHindi ? "प्रशासक" : "Administrator",
     systemAdmin: isHindi ? "सिस्टम एडमिन" : "System Admin",
     logout: isHindi ? "लॉग आउट" : "Logout",
@@ -122,59 +112,12 @@ const [showNotifications, setShowNotifications] = useState(false);
       ? "शिकायत अपडेट करने में विफल।"
       : "Failed to update complaint",
 
-    // RTI translations
-    rtiTitle: isHindi ? "RTI आवेदन प्रबंधन" : "RTI Application Management",
-    rtiDescription: isHindi
-      ? "नागरिकों द्वारा जमा किए गए RTI आवेदनों को देखें।"
-      : "View RTI applications submitted by citizens.",
-    totalRTI: isHindi ? "कुल RTI आवेदन" : "Total RTI Applications",
-    referenceNumber: isHindi ? "संदर्भ संख्या" : "REFERENCE NUMBER",
-    applicant: isHindi ? "आवेदक" : "APPLICANT",
-    submissionDate: isHindi ? "जमा करने की तारीख" : "SUBMISSION DATE",
-    rtiStatus: isHindi ? "स्थिति" : "STATUS",
-    rtiLanguage: isHindi ? "भाषा" : "LANGUAGE",
-    actions: isHindi ? "कार्यवाही" : "ACTIONS",
-    viewDetails: isHindi ? "विवरण देखें" : "View Details",
-    rtiSearch: isHindi
-      ? "संदर्भ संख्या, नाम या विभाग खोजें..."
-      : "Search reference number, name or department...",
-    rtiLoading: isHindi
-      ? "RTI आवेदन लोड हो रहे हैं..."
-      : "Loading RTI applications...",
-    noRTI: isHindi
-      ? "अभी कोई RTI आवेदन उपलब्ध नहीं है।"
-      : "No RTI applications found.",
-    rtiFetchError: isHindi
-      ? "RTI आवेदन लोड नहीं हो सके।"
-      : "Unable to load RTI applications.",
-    details: isHindi ? "आवेदन का विवरण" : "Application Details",
-    draft: isHindi ? "RTI आवेदन का मसौदा" : "RTI Application Draft",
-    expectedDate: isHindi
-      ? "अनुमानित उत्तर की तारीख"
-      : "Expected Response Date",
-    close: isHindi ? "बंद करें" : "Close",
-    submitted: isHindi ? "जमा किया गया" : "Submitted",
-    awaitingResponse: isHindi ? "उत्तर की प्रतीक्षा में" : "Awaiting Response",
-    responseReceived: isHindi ? "उत्तर प्राप्त हुआ" : "Response Received",
-    closed: isHindi ? "बंद" : "Closed",
-    english: isHindi ? "अंग्रेज़ी" : "English",
-    hindi: isHindi ? "हिंदी" : "Hindi",
-    noDraft: isHindi
-      ? "इस आवेदन का कोई मसौदा उपलब्ध नहीं है।"
-      : "No draft content available.",
   };
 
   const statusLabels = {
     Pending: isHindi ? "लंबित" : "Pending",
     "In Progress": isHindi ? "प्रगति पर" : "In Progress",
     Resolved: isHindi ? "समाधान हो गया" : "Resolved",
-  };
-
-  const rtiStatusLabels = {
-    Submitted: text.submitted,
-    "Awaiting Response": text.awaitingResponse,
-    "Response Received": text.responseReceived,
-    Closed: text.closed,
   };
 
   // Fetch complaints
@@ -221,46 +164,6 @@ useEffect(() => {
   };
 }, []);
 
-  // Fetch RTI applications when admin opens RTI Management
-  useEffect(() => {
-    if (activeSection !== "rti") {
-      return;
-    }
-
-    const fetchRTIApplications = async () => {
-      try {
-        setRtiLoading(true);
-        setRtiError("");
-
-        const token = sessionStorage.getItem("token");
-
-        const response = await fetch(
-          "https://civicconnect-backend-9h33.onrender.com/api/rti/admin/all",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(
-            data.message || text.rtiFetchError
-          );
-        }
-
-        setRtiApplications(data);
-      } catch (error) {
-        setRtiError(error.message || text.rtiFetchError);
-      } finally {
-        setRtiLoading(false);
-      }
-    };
-
-    fetchRTIApplications();
-  }, [activeSection]);
   // Fetch admin notifications
 const fetchNotifications = async () => {
   try {
@@ -501,18 +404,6 @@ const handleTickerClick = (incidentId) => {
   }
 };
 
-  // RTI search
-  const filteredRTIApplications = rtiApplications.filter((application) => {
-    const query = rtiSearch.toLowerCase();
-
-    return (
-      application.referenceNumber?.toLowerCase().includes(query) ||
-      application.department?.toLowerCase().includes(query) ||
-      application.user?.name?.toLowerCase().includes(query) ||
-      application.user?.email?.toLowerCase().includes(query)
-    );
-  });
-
   return (
     <div className="admin-layout">
       {/* Sidebar */}
@@ -567,23 +458,6 @@ const handleTickerClick = (incidentId) => {
   <ClipboardList size={19} />
   {text.complaints}
 </button>
-        <button
-          type="button"
-          className={`sidebar-link ${
-            activeSection === "rti" ? "active" : ""
-          }`}
-          onClick={() => {
-            setActiveSection("rti");
-            setSidebarOpen(false);
-          }}
-        >
-          <FileText size={19} />
-          {text.rtiManagement}
-          <span className="sidebar-count">
-            {rtiApplications.length}
-          </span>
-        </button>
-
         <div className="sidebar-bottom">
           <div className="admin-user">
             <div className="admin-avatar">A</div>
@@ -988,164 +862,6 @@ const handleTickerClick = (incidentId) => {
           </section>
         )}
 
-        {/* RTI Management Section */}
-        {activeSection === "rti" && (
-          <section className="admin-content">
-            <div className="dashboard-welcome">
-              <div>
-                <h1>{text.rtiTitle}</h1>
-                <p>{text.rtiDescription}</p>
-              </div>
-
-              <div className="dashboard-date">
-                <FileText size={16} />
-                {rtiApplications.length} {text.totalRTI}
-              </div>
-            </div>
-
-            <div className="admin-stats">
-              <div className="admin-stat-card">
-                <div className="stat-top">
-                  <span>{text.totalRTI}</span>
-                  <div className="stat-icon black-icon">
-                    <FileText size={20} />
-                  </div>
-                </div>
-                <h2>{rtiApplications.length}</h2>
-                <p>{text.rtiDescription}</p>
-              </div>
-            </div>
-
-            <section className="complaints-section">
-              <div className="complaints-heading">
-                <div>
-                  <h2>{text.rtiTitle}</h2>
-                  <p>{text.rtiDescription}</p>
-                </div>
-
-                <div className="complaints-total">
-                  {filteredRTIApplications.length} {text.totalRTI}
-                </div>
-              </div>
-
-              <div className="complaints-toolbar">
-                <div className="admin-search">
-                  <Search size={18} />
-                  <input
-                    type="text"
-                    placeholder={text.rtiSearch}
-                    value={rtiSearch}
-                    onChange={(e) => setRtiSearch(e.target.value)}
-                  />
-                </div>
-              </div>
-
-              {rtiLoading && (
-                <div className="admin-empty">{text.rtiLoading}</div>
-              )}
-
-              {rtiError && (
-                <div className="admin-empty admin-error">{rtiError}</div>
-              )}
-
-              {!rtiLoading &&
-                !rtiError &&
-                filteredRTIApplications.length === 0 && (
-                  <div className="admin-empty">{text.noRTI}</div>
-                )}
-
-              {!rtiLoading &&
-                !rtiError &&
-                filteredRTIApplications.length > 0 && (
-                  <div className="admin-table-wrapper">
-                    <table className="admin-table">
-                      <thead>
-                        <tr>
-                          <th>{text.referenceNumber}</th>
-                          <th>{text.applicant}</th>
-                          <th>{text.department}</th>
-                          <th>{text.submissionDate}</th>
-                          <th>{text.rtiStatus}</th>
-                          <th>{text.rtiLanguage}</th>
-                          <th>{text.actions}</th>
-                        </tr>
-                      </thead>
-
-                      <tbody>
-                        {filteredRTIApplications.map((application) => (
-                          <tr key={application._id}>
-                            <td>
-                             
-                              <strong>
-                                {application.referenceNumber}
-                              </strong>
-                            </td>
-
-                            <td>
-                              <div className="citizen-cell">
-                                <div className="citizen-avatar">
-                                  {application.user?.name
-                                    ? application.user.name
-                                        .charAt(0)
-                                        .toUpperCase()
-                                    : "?"}
-                                </div>
-                                <div>
-                                  <strong>
-                                    {application.user?.name ||
-                                      text.unknownCitizen}
-                                  </strong>
-                                  <span>
-                                    {application.user?.email || text.noEmail}
-                                  </span>
-                                </div>
-                              </div>
-                            </td>
-
-                            <td>{application.department}</td>
-
-                            <td>
-                              {application.submissionDate
-                                ? new Date(
-                                    application.submissionDate
-                                  ).toLocaleDateString(
-                                    isHindi ? "hi-IN" : "en-IN"
-                                  )
-                                : "—"}
-                            </td>
-
-                            <td>
-                              <span className="complaint-category">
-                                {rtiStatusLabels[application.status] ||
-                                  application.status}
-                              </span>
-                            </td>
-
-                            <td>
-                              {application.language === "Hindi"
-                                ? text.hindi
-                                : text.english}
-                            </td>
-
-                            <td>
-                              <button
-                                type="button"
-                                className="rti-view-button"
-                                onClick={() => setSelectedRTI(application)}
-                              >
-                                <Eye size={15} />
-                                {text.viewDetails}
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-            </section>
-          </section>
-        )}
       </main>
       {/* Admin Progress Modal */}
 {selectedProgressIncident && (
@@ -1202,99 +918,6 @@ const handleTickerClick = (incidentId) => {
     </div>
   </div>
 )}
-      {/* RTI Details Modal */}
-      {selectedRTI && (
-        <div
-          className="rti-modal-overlay"
-          onClick={() => setSelectedRTI(null)}
-        >
-          <div
-            className="rti-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="rti-modal-header">
-              <div>
-                <h2>{text.details}</h2>
-                <p>{selectedRTI.referenceNumber}</p>
-              </div>
-
-              <button
-                type="button"
-                className="rti-close-button"
-                onClick={() => setSelectedRTI(null)}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            <div className="rti-details-grid">
-              <div>
-                <span>{text.applicant}</span>
-                <strong>
-                  {selectedRTI.user?.name || text.unknownCitizen}
-                </strong>
-              </div>
-
-              <div>
-                <span>{text.noEmail}</span>
-                <strong>
-                  {selectedRTI.user?.email || text.noEmail}
-                </strong>
-              </div>
-
-              <div>
-                <span>{text.department}</span>
-                <strong>{selectedRTI.department}</strong>
-              </div>
-
-              <div>
-                <span>{text.submissionDate}</span>
-                <strong>
-                  {selectedRTI.submissionDate
-                    ? new Date(
-                        selectedRTI.submissionDate
-                      ).toLocaleDateString(isHindi ? "hi-IN" : "en-IN")
-                    : "—"}
-                </strong>
-              </div>
-
-              <div>
-                <span>{text.rtiStatus}</span>
-                <strong>
-                  {rtiStatusLabels[selectedRTI.status] ||
-                    selectedRTI.status}
-                </strong>
-              </div>
-
-              <div>
-                <span>{text.expectedDate}</span>
-                <strong>
-                  {selectedRTI.expectedResponseDate
-                    ? new Date(
-                        selectedRTI.expectedResponseDate
-                      ).toLocaleDateString(isHindi ? "hi-IN" : "en-IN")
-                    : "—"}
-                </strong>
-              </div>
-            </div>
-
-            <div className="rti-draft-section">
-              <h3>{text.draft}</h3>
-              <div className="rti-draft-content">
-                {selectedRTI.draftContent || text.noDraft}
-              </div>
-            </div>
-
-            <button
-              type="button"
-              className="rti-modal-close"
-              onClick={() => setSelectedRTI(null)}
-            >
-              {text.close}
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
