@@ -1298,29 +1298,27 @@ useEffect(() => {
               className="contact-form"
               onSubmit={async (e) => {
                 e.preventDefault();
-                setTouched({
-  title: true,
-  description: true,
-  location: true,
-});
 
-if (
-  !formData.title.trim() ||
-  !formData.description.trim() ||
-  !formData.location.trim()
-) {
-  return;
-}
                 const form = e.currentTarget;
-                const formData = new FormData(form);
+                const contactFormData = new FormData(form);
 
                 const contactData = {
-                  firstName: formData.get("firstName"),
-                  lastName: formData.get("lastName"),
-                  email: formData.get("email"),
-                  phone: formData.get("phone"),
-                  message: formData.get("message"),
+                  firstName: contactFormData.get("firstName")?.trim() || "",
+                  lastName: contactFormData.get("lastName")?.trim() || "",
+                  email: contactFormData.get("email")?.trim() || "",
+                  phone: contactFormData.get("phone")?.trim() || "",
+                  message: contactFormData.get("message")?.trim() || "",
                 };
+
+                if (
+                  !contactData.firstName ||
+                  !contactData.lastName ||
+                  !contactData.email ||
+                  !contactData.message
+                ) {
+                  setContactStatus("Please fill all required fields.");
+                  return;
+                }
 
                 try {
                   setContactLoading(true);
@@ -1341,17 +1339,18 @@ if (
 
                   if (!response.ok) {
                     throw new Error(
-                      data.message ||
-                        "Failed to send message."
+                      data.message || "Failed to send message."
                     );
                   }
 
-                  setContactStatus(t("contactSuccess"));
+                  setContactStatus(
+                    data.message || t("contactSuccess")
+                  );
                   form.reset();
                 } catch (error) {
+                  console.error("Contact form error:", error);
                   setContactStatus(
-                    error.message ||
-                      "Something went wrong. Please try again."
+                    error.message || "Something went wrong. Please try again."
                   );
                 } finally {
                   setContactLoading(false);
