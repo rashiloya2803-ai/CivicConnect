@@ -97,7 +97,7 @@ function MyProfile() {
   let user = {};
 
   try {
-    user = JSON.parse(localStorage.getItem("user") || "{}");
+    user = JSON.parse(sessionStorage.getItem("user") || "{}");
   } catch (error) {
     user = {};
   }
@@ -108,7 +108,7 @@ function MyProfile() {
   useEffect(() => {
     const fetchMyComplaints = async () => {
       try {
-        const token = localStorage.getItem("token");
+        const token = sessionStorage.getItem("token");
 
         if (!token) {
           navigate("/login");

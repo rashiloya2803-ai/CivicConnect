@@ -214,7 +214,7 @@ function DepartmentDashboard() {
   // Notification states
 const [notifications, setNotifications] = useState([]);
 const [showNotifications, setShowNotifications] = useState(false);
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 const [progressDescription, setProgressDescription] = useState("");
 const [progressImage, setProgressImage] = useState(null);
 const [postingProgress, setPostingProgress] = useState(false);
@@ -225,8 +225,8 @@ const [postingProgress, setPostingProgress] = useState(false);
 
   // Logout
   const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
     navigate("/login");
   };
 

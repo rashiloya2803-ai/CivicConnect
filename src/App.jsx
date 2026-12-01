@@ -313,7 +313,7 @@ setIncidentsError("");
   // Fetch notifications
 const fetchNotifications = async () => {
   try {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
 
     if (!token) return;
 
@@ -340,7 +340,7 @@ const fetchNotifications = async () => {
 // Mark one notification as read
 const markNotificationRead = async (id) => {
   try {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
 
     const response = await fetch(
       `https://civicconnect-backend-9h33.onrender.com/api/notifications/${id}/read`,
@@ -363,7 +363,7 @@ const markNotificationRead = async (id) => {
 // Mark all notifications as read
 const markAllNotificationsRead = async () => {
   try {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
 
     const response = await fetch(
       "https://civicconnect-backend-9h33.onrender.com/api/notifications/read-all",
@@ -473,7 +473,7 @@ useEffect(() => {
     };
 
     try {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
 
       if (!token) {
         alert(
@@ -1109,7 +1109,7 @@ useEffect(() => {
                         onClick={async () => {
                           try {
                             const token =
-                              localStorage.getItem("token");
+                              sessionStorage.getItem("token");
 
                             if (!token) {
                               alert(
@@ -1170,7 +1170,7 @@ useEffect(() => {
                                 String(id) ===
                                 String(
                                   JSON.parse(
-                                    localStorage.getItem(
+                                    sessionStorage.getItem(
                                       "user"
                                     ) || "{}"
                                   ).id
@@ -1582,8 +1582,8 @@ function App() {
   );
 }
 function ProtectedRoute({ children, allowedRoles }) {
-  const token = localStorage.getItem("token");
-  const user = JSON.parse(localStorage.getItem("user") || "null");
+  const token = sessionStorage.getItem("token");
+  const user = JSON.parse(sessionStorage.getItem("user") || "null");
 
   if (!token || !user) {
     return <Navigate to="/login" replace />;

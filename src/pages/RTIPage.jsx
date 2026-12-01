@@ -134,7 +134,7 @@ ${address}
       return;
     }
 
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
 
     if (!token) {
       setSaveMessage(
@@ -193,7 +193,7 @@ ${address}
   // Load previously saved RTI applications
   useEffect(() => {
     const fetchApplications = async () => {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
 
       if (!token) return;
 

@@ -232,7 +232,7 @@ useEffect(() => {
         setRtiLoading(true);
         setRtiError("");
 
-        const token = localStorage.getItem("token");
+        const token = sessionStorage.getItem("token");
 
         const response = await fetch(
           "https://civicconnect-backend-9h33.onrender.com/api/rti/admin/all",
@@ -264,7 +264,7 @@ useEffect(() => {
   // Fetch admin notifications
 const fetchNotifications = async () => {
   try {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
 
     const response = await fetch(
       "https://civicconnect-backend-9h33.onrender.com/api/notifications",
@@ -289,7 +289,7 @@ const fetchNotifications = async () => {
 // Mark one notification as read
 const markNotificationRead = async (id) => {
   try {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
 
     const response = await fetch(
       `https://civicconnect-backend-9h33.onrender.com/api/notifications/${id}/read`,
@@ -312,7 +312,7 @@ const markNotificationRead = async (id) => {
 // Mark all notifications as read
 const markAllNotificationsRead = async () => {
   try {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
 
     const response = await fetch(
       "https://civicconnect-backend-9h33.onrender.com/api/notifications/read-all",
@@ -359,15 +359,15 @@ useEffect(() => {
 }, []);
   // Logout
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
     navigate("/login");
   };
 
   // Update complaint status
   const handleStatusUpdate = async (incidentId, newStatus) => {
     try {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
 
       const response = await fetch(
         `https://civicconnect-backend-9h33.onrender.com/api/incidents/${incidentId}`,
@@ -408,7 +408,7 @@ useEffect(() => {
   // Assign complaint to a department
   const handleDepartmentUpdate = async (incidentId, newDepartment) => {
     try {
-      const token = localStorage.getItem("token");
+      const token = sessionStorage.getItem("token");
 
       const response = await fetch(
         `https://civicconnect-backend-9h33.onrender.com/api/incidents/${incidentId}`,
