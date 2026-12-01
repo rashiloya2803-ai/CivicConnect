@@ -149,7 +149,7 @@ ${address}
       setSaving(true);
       setSaveMessage("");
 
-      const response = await fetch("https://civicconnect-backend-9h33.onrender.com//api/rti/save", {
+      const response = await fetch("https://civicconnect-backend-9h33.onrender.com/api/rti/save", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -199,7 +199,7 @@ ${address}
 
       try {
         const response = await fetch(
-          "https://civicconnect-backend-9h33.onrender.com//api/rti/my-applications",
+          "https://civicconnect-backend-9h33.onrender.com/api/rti/my-applications",
           {
             headers: {
               Authorization: `Bearer ${token}`,

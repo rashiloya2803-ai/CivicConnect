@@ -19,7 +19,7 @@ import {
   X,
 } from "lucide-react";
 
-const API_URL = "https://civicconnect-backend-9h33.onrender.com//api/officer";
+const API_URL = "https://civicconnect-backend-9h33.onrender.com/api/officer";
 
 function DepartmentDashboard() {
   const navigate = useNavigate();
@@ -411,7 +411,7 @@ const fetchNotifications = async () => {
     if (!token) return;
 
     const response = await fetch(
-      "https://civicconnect-backend-9h33.onrender.com//api/notifications",
+      "https://civicconnect-backend-9h33.onrender.com/api/notifications",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -434,7 +434,7 @@ const fetchNotifications = async () => {
 const markNotificationRead = async (id) => {
   try {
     const response = await fetch(
-      `https://civicconnect-backend-9h33.onrender.com//api/notifications/${id}/read`,
+      `https://civicconnect-backend-9h33.onrender.com/api/notifications/${id}/read`,
       {
         method: "PATCH",
         headers: {
@@ -455,7 +455,7 @@ const markNotificationRead = async (id) => {
 const markAllNotificationsRead = async () => {
   try {
     const response = await fetch(
-      "https://civicconnect-backend-9h33.onrender.com//api/notifications/read-all",
+      "https://civicconnect-backend-9h33.onrender.com/api/notifications/read-all",
       {
         method: "PATCH",
         headers: {

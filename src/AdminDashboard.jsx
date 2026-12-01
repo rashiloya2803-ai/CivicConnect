@@ -185,7 +185,7 @@ useEffect(() => {
   const fetchIncidents = async () => {
     try {
       const response = await fetch(
-        "https://civicconnect-backend-9h33.onrender.com//api/incidents"
+        "https://civicconnect-backend-9h33.onrender.com/api/incidents"
       );
 
       if (!response.ok) {
@@ -235,7 +235,7 @@ useEffect(() => {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "https://civicconnect-backend-9h33.onrender.com//api/rti/admin/all",
+          "https://civicconnect-backend-9h33.onrender.com/api/rti/admin/all",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -267,7 +267,7 @@ const fetchNotifications = async () => {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      "https://civicconnect-backend-9h33.onrender.com//api/notifications",
+      "https://civicconnect-backend-9h33.onrender.com/api/notifications",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -292,7 +292,7 @@ const markNotificationRead = async (id) => {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      `https://civicconnect-backend-9h33.onrender.com//api/notifications/${id}/read`,
+      `https://civicconnect-backend-9h33.onrender.com/api/notifications/${id}/read`,
       {
         method: "PATCH",
         headers: {
@@ -315,7 +315,7 @@ const markAllNotificationsRead = async () => {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      "https://civicconnect-backend-9h33.onrender.com//api/notifications/read-all",
+      "https://civicconnect-backend-9h33.onrender.com/api/notifications/read-all",
       {
         method: "PATCH",
         headers: {
@@ -370,7 +370,7 @@ useEffect(() => {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `https://civicconnect-backend-9h33.onrender.com//api/incidents/${incidentId}`,
+        `https://civicconnect-backend-9h33.onrender.com/api/incidents/${incidentId}`,
         {
           method: "PUT",
           headers: {
@@ -411,7 +411,7 @@ useEffect(() => {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `https://civicconnect-backend-9h33.onrender.com//api/incidents/${incidentId}`,
+        `https://civicconnect-backend-9h33.onrender.com/api/incidents/${incidentId}`,
         {
           method: "PUT",
           headers: {
