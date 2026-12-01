@@ -1,0 +1,53 @@
+
+const express = require("express");
+const authRoutes = require("./routes/authRoutes");
+const mongoose = require("mongoose");
+const cors = require("cors");
+require("dotenv").config();
+
+const incidentRoutes = require("./routes/incidentRoutes");
+const contactRoutes = require("./routes/contactRoutes");
+const officerRoutes = require("./routes/officerRoutes");
+const rtiRoutes = require("./routes/rtiRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
+const checkComplaintEscalations = require("./services/escalationService");
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.use("/api/auth", authRoutes);
+
+app.get("/", (req, res) => {
+  res.send("CivicConnect Backend is running!");
+});
+
+app.use("/api/incidents", incidentRoutes);
+app.use("/api/contact", contactRoutes);
+app.use("/api/officer", officerRoutes);
+app.use("/api/rti", rtiRoutes);
+app.use("/api/notifications", notificationRoutes);
+const PORT = process.env.PORT || 5000;
+
+async function startServer() {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+
+    console.log("MongoDB Atlas connected successfully!");
+    // Run escalation check once when the server starts
+checkComplaintEscalations();
+
+// Repeat the check every hour
+setInterval(() => {
+  checkComplaintEscalations();
+}, 60 * 60 * 1000);
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Error connecting to MongoDB:", error.message);
+  }
+}
+
+startServer();

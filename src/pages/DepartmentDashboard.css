@@ -1,0 +1,121 @@
+/* Department Dashboard - Responsive Layout */
+
+.department-page {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.department-sidebar {
+  box-sizing: border-box;
+}
+
+.department-main {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Tablet screens */
+@media (max-width: 1024px) {
+  .department-sidebar {
+    width: 200px !important;
+    padding: 20px 12px !important;
+  }
+
+  .department-main {
+    padding: 24px !important;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 768px) {
+  .department-page {
+    flex-direction: column !important;
+  }
+
+  .department-sidebar {
+    width: 100% !important;
+    padding: 16px !important;
+  }
+
+  .department-main {
+    width: 100% !important;
+    padding: 18px !important;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+  .department-sidebar {
+    padding: 12px !important;
+  }
+
+  .department-main {
+    padding: 12px !important;
+  }
+}
+/* Responsive dashboard header */
+
+.department-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap !important;
+  gap: 16px;
+}
+
+.department-header-right {
+  flex-wrap: wrap !important;
+  justify-content: flex-end;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .department-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .department-header-right {
+    width: 100%;
+    justify-content: flex-start !important;
+    margin-left: 0 !important;
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .department-header-right {
+    gap: 10px !important;
+  }
+}
+/* Responsive complaint cards and filters */
+
+@media (max-width: 768px) {
+  .department-page input,
+  .department-page select,
+  .department-page textarea,
+  .department-page button {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .department-page {
+    overflow-x: hidden;
+  }
+}
+
+@media (max-width: 480px) {
+  .department-page h2 {
+    font-size: 20px;
+  }
+
+  .department-page h3 {
+    font-size: 17px;
+  }
+
+  .department-page button {
+    white-space: normal;
+  }
+}
