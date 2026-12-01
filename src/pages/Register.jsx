@@ -217,7 +217,7 @@ const validationErrors = {
 
   try {
     const response = await fetch(
-      "https://civicconnect-backend-9h33.onrender.com//api/auth/register",
+      "https://civicconnect-backend-9h33.onrender.com/api/auth/register",
       {
         method: "POST",
         headers: {

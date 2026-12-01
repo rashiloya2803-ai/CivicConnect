@@ -156,7 +156,7 @@ if (
 
     try {
       const response = await fetch(
-        "https://civicconnect-backend-9h33.onrender.com//api/auth/login",
+        "https://civicconnect-backend-9h33.onrender.com/api/auth/login",
         {
           method: "POST",
           headers: {
