@@ -287,7 +287,7 @@ const [showNotifications, setShowNotifications] = useState(false);
         setIncidentsLoading(true);
 setIncidentsError("");
         const response = await fetch(
-          "http://https://civicconnect-backend-9h33.onrender.com//api/incidents"
+          "https://civicconnect-backend-9h33.onrender.com//api/incidents"
         );
 
         if (!response.ok) {
@@ -318,7 +318,7 @@ const fetchNotifications = async () => {
     if (!token) return;
 
     const response = await fetch(
-      "http://https://civicconnect-backend-9h33.onrender.com//api/notifications",
+      "https://civicconnect-backend-9h33.onrender.com//api/notifications",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -343,7 +343,7 @@ const markNotificationRead = async (id) => {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      `http://https://civicconnect-backend-9h33.onrender.com//api/notifications/${id}/read`,
+      `https://civicconnect-backend-9h33.onrender.com//api/notifications/${id}/read`,
       {
         method: "PATCH",
         headers: {
@@ -366,7 +366,7 @@ const markAllNotificationsRead = async () => {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      "http://https://civicconnect-backend-9h33.onrender.com//api/notifications/read-all",
+      "https://civicconnect-backend-9h33.onrender.com//api/notifications/read-all",
       {
         method: "PATCH",
         headers: {
@@ -486,7 +486,7 @@ useEffect(() => {
       }
 
       const response = await fetch(
-        "http://https://civicconnect-backend-9h33.onrender.com//api/incidents",
+        "https://civicconnect-backend-9h33.onrender.com//api/incidents",
         {
           method: "POST",
           headers: {
@@ -1120,7 +1120,7 @@ useEffect(() => {
                             }
 
                             const response = await fetch(
-                              `http://https://civicconnect-backend-9h33.onrender.com//api/incidents/${incident._id}/like`,
+                              `https://civicconnect-backend-9h33.onrender.com//api/incidents/${incident._id}/like`,
                               {
                                 method: "POST",
                                 headers: {
@@ -1327,7 +1327,7 @@ if (
                   setContactStatus("");
 
                   const response = await fetch(
-                    "http://https://civicconnect-backend-9h33.onrender.com//api/contact",
+                    "https://civicconnect-backend-9h33.onrender.com//api/contact",
                     {
                       method: "POST",
                       headers: {
