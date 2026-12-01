@@ -9,7 +9,7 @@ import {
 
 import "leaflet/dist/leaflet.css";
 
-const API_URL = "http://localhost:5000/api/incidents/map-data";
+const API_URL = "http://https://civicconnect-backend-9h33.onrender.com//api/incidents/map-data";
 
 function ComplaintMap({ department }) {
   const [complaints, setComplaints] = useState([]);

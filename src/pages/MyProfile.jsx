@@ -116,7 +116,7 @@ function MyProfile() {
         }
 
         const response = await fetch(
-          "http://localhost:5000/api/incidents/mine",
+          "http://https://civicconnect-backend-9h33.onrender.com//api/incidents/mine",
           {
             headers: {
               Authorization: `Bearer ${token}`,
