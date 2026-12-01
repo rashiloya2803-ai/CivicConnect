@@ -3,6 +3,7 @@ const express = require("express");
 const authRoutes = require("./routes/authRoutes");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const helmet = require("helmet");
 require("dotenv").config();
 
 const incidentRoutes = require("./routes/incidentRoutes");
@@ -13,7 +14,29 @@ const notificationRoutes = require("./routes/notificationRoutes");
 const checkComplaintEscalations = require("./services/escalationService");
 const app = express();
 
-app.use(cors());
+// Secure HTTP headers
+app.use(helmet());
+
+// Allow only approved frontend origins
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "http://localhost:5175",
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+  })
+);
+
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
