@@ -1032,3 +1032,51 @@
   border-radius: 8px;
   margin-top: 10px;
 }
+/* Analytics Dashboard */
+
+.analytics-section {
+  margin-bottom: 30px;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.analytics-card {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  padding: 22px;
+  min-width: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.analytics-card h3 {
+  color: #111111;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 18px;
+}
+
+.analytics-wide {
+  grid-column: 1 / -1;
+}
+
+/* Responsive Analytics */
+
+@media (max-width: 768px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-wide {
+    grid-column: auto;
+  }
+
+  .analytics-card {
+    padding: 15px;
+  }
+}

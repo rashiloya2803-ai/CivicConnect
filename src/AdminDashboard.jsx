@@ -20,7 +20,21 @@ import {
 } from "lucide-react";
 
 import "./AdminDashboard.css";
-
+import {
+  PieChart,
+  Pie,
+  Cell,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  LineChart,
+  Line,
+} from "recharts";
 function AdminDashboard() {
   const navigate = useNavigate();
   const { language, changeLanguage } = useLanguage();
@@ -361,7 +375,57 @@ useEffect(() => {
   const resolvedCount = incidents.filter(
     (incident) => incident.status === "Resolved"
   ).length;
+  // Analytics chart data
 
+// 1. Complaint Status Distribution
+const statusChartData = [
+  {
+    name: isHindi ? "लंबित" : "Pending",
+    value: pendingCount,
+  },
+  {
+    name: isHindi ? "प्रगति पर" : "In Progress",
+    value: progressCount,
+  },
+  {
+    name: isHindi ? "समाधान हो गया" : "Resolved",
+    value: resolvedCount,
+  },
+  {
+    name: isHindi ? "अस्वीकृत" : "Rejected",
+    value: incidents.filter(
+      (incident) => incident.status === "Rejected"
+    ).length,
+  },
+];
+
+// 2. Department-wise Complaints
+const departmentChartData = [
+  "Roads",
+  "Accidents",
+  "Water Issues",
+  "Electricity",
+  "Cleanliness",
+  "Other",
+].map((department) => ({
+  department: department,
+  complaints: incidents.filter(
+    (incident) => incident.department === department
+  ).length,
+}));
+
+// 3. Resolved Complaints by Department
+const resolutionChartData = departmentChartData.map((item) => ({
+  department: item.department,
+  resolved: incidents.filter(
+    (incident) =>
+      incident.department === item.department &&
+      incident.status === "Resolved"
+  ).length,
+}));
+
+// Chart colors
+const CHART_COLORS = ["#111111", "#404040", "#737373", "#bdbdbd"];
   // Complaint search and filtering
   const filteredIncidents = incidents.filter((incident) => {
     const query = search.toLowerCase();
@@ -426,18 +490,58 @@ const handleTickerClick = (incidentId) => {
         <div className="sidebar-label">{text.menu}</div>
 
         <button
-          type="button"
-          className={`sidebar-link ${
-            activeSection === "dashboard" ? "active" : ""
-          }`}
-          onClick={() => {
-            setActiveSection("dashboard");
-            setSidebarOpen(false);
-          }}
-        >
-          <LayoutDashboard size={19} />
-          {text.dashboard}
-        </button>
+  type="button"
+  className={`sidebar-link ${
+    activeSection === "dashboard" ? "active" : ""
+  }`}
+  onClick={() => {
+    setActiveSection("dashboard");
+    setSidebarOpen(false);
+    document.getElementById("overview")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }}
+>
+  <LayoutDashboard size={19} />
+  {text.dashboard}
+</button>
+
+<button
+  type="button"
+  className="sidebar-link"
+  onClick={() => {
+    setActiveSection("dashboard");
+    setSidebarOpen(false);
+    setTimeout(() => {
+      document.getElementById("analytics")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 100);
+  }}
+>
+  <LayoutDashboard size={19} />
+  {isHindi ? "विश्लेषण" : "Analytics"}
+</button>
+
+<button
+  type="button"
+  className="sidebar-link"
+  onClick={() => {
+    setActiveSection("dashboard");
+    setSidebarOpen(false);
+    setTimeout(() => {
+      document.getElementById("complaints")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 100);
+  }}
+>
+  <ClipboardList size={19} />
+  {text.complaints}
+</button>
         <button
   type="button"
   className="sidebar-link"
@@ -455,8 +559,23 @@ const handleTickerClick = (incidentId) => {
     }, 100);
   }}
 >
-  <ClipboardList size={19} />
-  {text.complaints}
+ <button
+  type="button"
+  className="sidebar-link"
+  onClick={() => {
+    setActiveSection("dashboard");
+    setSidebarOpen(false);
+    setTimeout(() => {
+      document.getElementById("complaints")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 100);
+  }}
+>
+  
+</button>
+  
 </button>
         <div className="sidebar-bottom">
           <div className="admin-user">
@@ -641,10 +760,120 @@ const handleTickerClick = (incidentId) => {
                 <p>{text.successfullyResolved}</p>
               </div>
             </div>
+{/* Analytics Dashboard */}
+<section className="analytics-section" id="analytics">
+  <div className="complaints-heading">
+    <div>
+      <h2>{isHindi ? "शिकायत विश्लेषण" : "Complaint Analytics"}</h2>
+      <p>
+        {isHindi
+          ? "शिकायतों और विभागों के प्रदर्शन का विश्लेषण।"
+          : "Visual insights into complaints and department performance."}
+      </p>
+    </div>
+  </div>
 
+  <div className="analytics-grid">
+
+    {/* Chart 1: Complaint Status Distribution */}
+    <div className="analytics-card">
+      <h3>
+        {isHindi ? "शिकायत स्थिति वितरण" : "Complaint Status Distribution"}
+      </h3>
+
+      <ResponsiveContainer width="100%" height={280}>
+        <PieChart>
+          <Pie
+            data={statusChartData}
+            dataKey="value"
+            nameKey="name"
+            cx="50%"
+            cy="50%"
+            outerRadius={90}
+            label
+          >
+            {statusChartData.map((entry, index) => (
+              <Cell
+                key={`cell-${index}`}
+                fill={CHART_COLORS[index]}
+              />
+            ))}
+          </Pie>
+          <Tooltip />
+          <Legend />
+        </PieChart>
+      </ResponsiveContainer>
+    </div>
+
+    {/* Chart 2: Department-wise Complaints */}
+    <div className="analytics-card">
+      <h3>
+        {isHindi ? "विभाग के अनुसार शिकायतें" : "Department-wise Complaints"}
+      </h3>
+
+      <ResponsiveContainer width="100%" height={280}>
+        <BarChart
+          data={departmentChartData}
+          layout="vertical"
+          margin={{ left: 15, right: 20 }}
+        >
+          <CartesianGrid strokeDasharray="3 3" />
+          <XAxis type="number" allowDecimals={false} />
+          <YAxis
+            type="category"
+            dataKey="department"
+            width={100}
+            tick={{ fontSize: 11 }}
+          />
+          <Tooltip />
+          <Bar
+            dataKey="complaints"
+            fill="#111111"
+            radius={[0, 5, 5, 0]}
+          />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+
+    {/* Chart 3: Resolved Complaints by Department */}
+    <div className="analytics-card analytics-wide">
+      <h3>
+        {isHindi
+          ? "विभाग के अनुसार हल की गई शिकायतें"
+          : "Resolved Complaints by Department"}
+      </h3>
+
+      <ResponsiveContainer width="100%" height={280}>
+        <LineChart
+          data={resolutionChartData}
+          margin={{ top: 10, right: 25, left: 5, bottom: 5 }}
+        >
+          <CartesianGrid strokeDasharray="3 3" />
+          <XAxis
+            dataKey="department"
+            tick={{ fontSize: 11 }}
+          />
+          <YAxis allowDecimals={false} />
+          <Tooltip />
+          <Legend />
+          <Line
+            type="monotone"
+            dataKey="resolved"
+            name={isHindi ? "हल की गई शिकायतें" : "Resolved Complaints"}
+            stroke="#111111"
+            strokeWidth={3}
+            activeDot={{ r: 7 }}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+
+  </div>
+</section>
             {/* Civic Complaint Map */}
             <section
               className="complaints-section"
+              
               style={{ marginBottom: "30px" }}
             >
               <div className="complaints-heading">
