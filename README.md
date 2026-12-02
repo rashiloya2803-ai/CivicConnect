@@ -90,13 +90,18 @@ The project implements additional features beyond the basic MERN stack requireme
 - This reduces the need for manual follow-ups and encourages timely complaint resolution.
 
 ### C. Data Visualisation Dashboard
-The Admin Dashboard includes three analytics visualisations built using Recharts and data retrieved through a backend API.
+
+The Admin Dashboard includes three analytics visualisations built using Recharts.
+
+The dashboard retrieves complaint records through the existing `/api/incidents` API endpoint. The fetched data is processed on the frontend using JavaScript array methods such as `filter()` and `map()` to calculate complaint statistics.
+
+The three visualisations are:
 
 1. **Complaint Status Distribution – Pie Chart:** Displays the distribution of Pending, In Progress, Resolved, and Rejected complaints.
 2. **Department-wise Complaints – Bar Chart:** Displays the number of complaints assigned to each department.
 3. **Resolved Complaints by Department – Line Chart:** Displays the number of resolved complaints across different departments.
 
-The analytics API uses MongoDB aggregation pipelines to calculate complaint statistics from database records. These visualisations help administrators understand complaint distribution and monitor departmental complaint resolution.
+These charts help administrators understand complaint distribution and monitor departmental complaint resolution.
 
 ## 4. Authentication and Security
 
