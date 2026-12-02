@@ -1,38 +1,38 @@
-# CivicConnect – Smart Civic Complaint Management Platform
+# CivicConnect – Civic Complaint Management Platform
 
-CivicConnect is a full-stack MERN-based civic complaint management platform designed to connect citizens with government departments. It enables citizens to report public issues, track complaint progress, and interact with the administration through a transparent digital system.
+CivicConnect is a full-stack MERN-based civic complaint management platform that connects citizens with government departments through a transparent digital system. It enables citizens to report public issues, track complaint progress, and stay informed about administrative actions.
 
-The platform helps administrators and department officers manage complaints efficiently, monitor resolution progress, and identify areas that require attention.
+The platform provides administrators and department officers with tools to manage complaints, monitor resolution progress, and identify areas requiring attention.
 
 ## 1. Key Features
 
 ### Citizen Module
 - Citizen registration and login.
-- Submit complaints related to roads, accidents, water issues, electricity, cleanliness, and other civic problems.
+- Submit complaints related to roads, accidents, water, electricity, cleanliness, and other civic issues.
 - Add complaint descriptions and location details.
-- View and track submitted complaints.
-- Like complaints and view public complaints.
-- View complaint progress and status updates.
+- View, track, and manage submitted complaints.
+- Like and explore public complaints.
+- Monitor complaint status and progress updates.
 - Receive notifications about complaint updates.
 - Switch between English and Hindi.
-- Locate complaints through an interactive map.
+- Locate complaints using an interactive map.
 - Generate, save, and manage RTI application drafts through RTI Assistance.
 
 ### Admin Module
-- Admin authentication and role-based access.
+- Secure admin authentication and role-based access.
 - View and manage submitted complaints.
 - Assign complaints to appropriate departments.
-- Update complaint status.
+- Update complaint statuses.
 - Monitor citizen complaints and engagement.
-- View complaint locations on an interactive map.
-- Monitor complaint progress and officer updates.
+- View complaint locations through an interactive map.
+- Track complaint progress and officer updates.
 - Manage notifications and escalations.
-- Access an analytics dashboard with visualisations of complaint statistics.
+- Access an analytics dashboard with complaint statistics and visualisations.
 
 ### Department Officer Module
 - Department-specific officer login.
 - View complaints assigned to the officer's department.
-- Update complaint status.
+- Update complaint statuses.
 - Add remarks and progress updates.
 - Upload progress photographs as evidence.
 - View department complaint locations on a map.
@@ -40,70 +40,49 @@ The platform helps administrators and department officers manage complaints effi
 
 ## 2. Technology Stack
 
-### Frontend
-- React.js
-- Vite
-- React Router DOM
-- Context API
-- Recharts
-- Leaflet and React Leaflet
-- Lucide React
-- CSS
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, Vite, React Router DOM, Context API, CSS |
+| Visualisation | Recharts |
+| Maps | Leaflet, React Leaflet |
+| Icons | Lucide React |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | JWT, bcryptjs |
+| File Handling | Multer, Cloudinary |
+| Security | CORS, dotenv, Helmet |
 
-### Backend
-- Node.js
-- Express.js
-- Mongoose
-- JSON Web Token (JWT)
-- bcryptjs
-- Multer
-- Cloudinary
-- CORS
-- dotenv
-- Helmet
-
-### Database and Storage
-- MongoDB Atlas
-- Cloudinary for image storage
-
-### Deployment
-- Frontend: Vercel
-- Backend: Render
-- Database: MongoDB Atlas
+**Deployment:** Vercel (Frontend), Render (Backend), MongoDB Atlas (Database), Cloudinary (Image Storage).
 
 ## 3. Advanced Features
 
-The project implements additional features beyond the basic MERN stack requirements.
-
 ### A. File Uploads and Cloud Storage
-- Department officers can upload photographs while submitting complaint progress updates.
-- Multer handles file uploads.
-- Cloudinary stores uploaded images in the cloud.
-- Image validation supports JPG, JPEG, PNG, and WEBP formats.
-- Maximum permitted image size is 5 MB.
-- Progress photographs provide visual evidence of complaint work and resolution.
+- Department officers can upload photographs with complaint progress updates.
+- Multer handles file uploads, while Cloudinary provides cloud-based image storage.
+- Supported formats: JPG, JPEG, PNG, and WEBP.
+- Maximum image size: 5 MB.
+- Uploaded photographs provide visual evidence of ongoing work and complaint resolution.
 
 ### B. Scheduled Tasks and Automatic Complaint Escalation
-- The backend runs scheduled checks for overdue unresolved complaints.
-- Complaints that remain pending or unresolved beyond the configured time can trigger reminders and escalation notifications.
-- Notifications help administrators, department officers, and citizens stay informed.
-- This reduces the need for manual follow-ups and encourages timely complaint resolution.
+- The backend performs scheduled checks for overdue unresolved complaints.
+- Complaints pending beyond the configured time can trigger reminders and escalation notifications.
+- Administrators, officers, and citizens receive relevant notifications.
+- Automated follow-ups reduce manual intervention and encourage timely resolution.
 
-### C. Data Visualisation Dashboard
+### C. Admin Analytics Dashboard
+The Admin Dashboard includes three visualisations developed using Recharts. Complaint data is retrieved through the existing `/api/incidents` endpoint and processed on the frontend using JavaScript array methods such as `filter()` and `map()`.
 
-The Admin Dashboard includes three analytics visualisations built using Recharts.
+The dashboard provides:
 
-The dashboard retrieves complaint records through the existing `/api/incidents` API endpoint. The fetched data is processed on the frontend using JavaScript array methods such as `filter()` and `map()` to calculate complaint statistics.
-
-The three visualisations are:
-
-1. **Complaint Status Distribution – Pie Chart:** Displays the distribution of Pending, In Progress, Resolved, and Rejected complaints.
+1. **Complaint Status Distribution – Pie Chart:** Displays Pending, In Progress, Resolved, and Rejected complaints.
 2. **Department-wise Complaints – Bar Chart:** Displays the number of complaints assigned to each department.
-3. **Resolved Complaints by Department – Line Chart:** Displays the number of resolved complaints across different departments.
+3. **Resolved Complaints by Department – Line Chart:** Displays resolved complaint counts across departments.
 
-These charts help administrators understand complaint distribution and monitor departmental complaint resolution.
+These visualisations help administrators understand complaint distribution and evaluate departmental resolution performance.
 
 ## 4. Authentication and Security
+
+CivicConnect implements multiple authentication and security mechanisms:
 
 - User registration and login.
 - Password hashing using bcryptjs.
@@ -119,18 +98,20 @@ These charts help administrators understand complaint distribution and monitor d
 
 The application uses MongoDB Atlas with Mongoose schemas.
 
-Important data models include:
+The primary data models include:
 
-- **User:** Stores user information, credentials, roles, and department details.
-- **Incident:** Stores complaint details, category, location, assigned department, status, likes, and progress information.
-- **RTI Application:** Stores RTI application-related information.
-- **Notification:** Stores notification records for relevant users.
+| Model | Purpose |
+|---|---|
+| User | Stores user information, credentials, roles, and department details. |
+| Incident | Stores complaint details, category, location, assigned department, status, likes, and progress information. |
+| RTI Application | Stores RTI application-related information. |
+| Notification | Stores notification records for relevant users. |
 
-The schemas use validation rules and references where applicable.
+The schemas implement validation rules and references wherever applicable.
 
 ## 6. Project Structure
 
-The following is a representative overview. Actual filenames and folders may vary depending on the repository.
+The following represents the project's general directory structure. Actual filenames and folders may vary.
 
 ```text
 CivicConnect/
@@ -172,31 +153,31 @@ CivicConnect/
 - Cloudinary account
 - Git
 
-### Step 1: Clone the repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 cd CivicConnect
 ```
 
-### Step 2: Install frontend dependencies
+### Step 2: Install Frontend Dependencies
 
-From the project root:
+Run from the project root:
 
 ```bash
 npm install
 ```
 
-### Step 3: Install backend dependencies
+### Step 3: Install Backend Dependencies
 
 ```bash
 cd backend
 npm install
 ```
 
-### Step 4: Configure environment variables
+### Step 4: Configure Environment Variables
 
-Create a `.env` file inside the backend directory and configure the following variables:
+Create a `.env` file inside the `backend` directory:
 
 ```env
 PORT=5000
@@ -207,9 +188,9 @@ CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 ```
 
-Use your own credentials. Never commit `.env` files or expose secrets publicly.
+Use your own credentials. Never commit `.env` files or expose sensitive configuration publicly.
 
-### Step 5: Start the backend
+### Step 5: Start the Backend
 
 From the backend directory:
 
@@ -217,25 +198,23 @@ From the backend directory:
 npx nodemon server.js
 ```
 
-### Step 6: Start the frontend
+### Step 6: Start the Frontend
 
-Open another terminal in the project root:
+Open a separate terminal in the project root:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed by Vite, usually:
+Access the application at the local URL provided by Vite, usually:
 
-```text
-http://localhost:5173
-```
+`http://localhost:5173`
 
 ## 8. API Structure
 
-The backend exposes RESTful API endpoints for different application modules.
+The backend exposes RESTful API endpoints for the application's different modules.
 
-| Route | Purpose |
+| Endpoint | Purpose |
 |---|---|
 | `/api/auth` | User registration and authentication |
 | `/api/incidents` | Complaint management |
@@ -257,18 +236,20 @@ The analytics API uses MongoDB aggregation pipelines to calculate:
 
 The aggregated results are returned through the Express API and displayed using Recharts in the Admin Dashboard.
 
-This separates data processing in the backend from chart rendering in the frontend.
+This approach separates backend data processing from frontend chart rendering.
 
-## 10. Deployment
+## 10. Deployment Architecture
 
-The application uses the following deployment architecture:
+CivicConnect uses the following deployment architecture:
 
-- **Frontend:** Vercel
-- **Backend:** Render
-- **Database:** MongoDB Atlas
-- **Image storage:** Cloudinary
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB Atlas |
+| Image Storage | Cloudinary |
 
-Production configuration uses environment variables for backend configuration, database credentials, JWT secrets, and Cloudinary credentials.
+Production configuration uses environment variables to manage backend settings, database credentials, JWT secrets, and Cloudinary credentials.
 
 ## 11. Future Enhancements
 
@@ -280,21 +261,6 @@ Production configuration uses environment variables for backend configuration, d
 
 ## 12. Conclusion
 
-CivicConnect aims to improve communication between citizens and government departments through a transparent and accessible complaint management system.
+CivicConnect aims to improve communication between citizens and government departments through a transparent and accessible civic complaint management system.
 
-By combining React, Node.js, Express, and MongoDB with cloud image storage, scheduled escalation, and data visualisation, the platform provides an integrated solution for reporting, tracking, and managing civic complaints.
-
-## Live Demo and Repository
-
-- **Live Website (Frontend):** https://civic-connect-seven-tau.vercel.app
-- **Backend API:** https://civicconnect-backend-9h33.onrender.com
-- **GitHub Repository:** https://github.com/rashiloya2803-ai/CivicConnect
-
-
-
----
-
-**Project:** CivicConnect  
-**Category:** Full Stack Web Application  
-**Technology:** MERN Stack  
-**Purpose:** Smart Civic Complaint Management
+By integrating the MERN stack with cloud image storage, automated complaint escalation, interactive maps, and data visualisation, the platform provides an integrated solution for reporting, tracking, and managing civic complaints.
