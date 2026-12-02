@@ -259,8 +259,11 @@ Production configuration uses environment variables to manage backend settings, 
 - Enhanced accessibility and mobile experience.
 - Additional monitoring and automated testing.
 
-## 12. Conclusion
+## 12. Project Deployment 
+- **Live Website (Frontend):** https://civic-connect-seven-tau.vercel.app
+- **Backend API:** https://civicconnect-backend-9h33.onrender.com
+- **GitHub Repository:** https://github.com/rashiloya2803-ai/CivicConnect
 
+## 13. Conclusion
 CivicConnect aims to improve communication between citizens and government departments through a transparent and accessible civic complaint management system.
-
 By integrating the MERN stack with cloud image storage, automated complaint escalation, interactive maps, and data visualisation, the platform provides an integrated solution for reporting, tracking, and managing civic complaints.
